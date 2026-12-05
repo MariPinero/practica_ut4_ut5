@@ -22,8 +22,9 @@ services:
     ports:
       - "${SFTP_PORT:-2222}:22"
     volumes:
-      # TODO (parte D): monta aquí la clave pública para cada usuario (carpeta .ssh/keys dentro de su home)
-      # - ./ssh-keys/deploy_key.pub:/home/webnautica/.ssh/keys/deploy_key.pub:ro
+      # Clave pública para cada usuario (parte D)
+      - ./ssh-keys/deploy_key.pub:/home/webnautica/.ssh/keys/deploy_key.pub:ro
+      - ./ssh-keys/deploy_key.pub:/home/webtienda/.ssh/keys/deploy_key.pub:ro
       # Cada usuario solo ve su carpeta "web", que es la misma que sirve Nginx
       - ./sites/nautica:/home/webnautica/web
       - ./sites/tienda:/home/webtienda/web
